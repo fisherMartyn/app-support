@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levainly — Sourdough Baking Schedule &amp; Starter Tracker</title>
+  <meta name="description" content="Plan sourdough from your oven-out time, track starter feedings, get step-by-step reminders, and use a free baker's percentage calculator with levain flour and water included.">
+  <meta name="theme-color" content="#f7f0e4">
+  <link rel="canonical" href="https://fishermartyn.github.io/app-support/levainly/">
+  <link rel="icon" type="image/png" href="assets/levainly-icon.png">
+  <link rel="apple-touch-icon" href="assets/levainly-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Levainly — One continuous sourdough plan">
+  <meta property="og:description" content="From starter feedings to oven-out time. Sourdough scheduling, starter tracking, reminders, calculator, and bake journal for iPhone.">
+  <meta property="og:url" content="https://fishermartyn.github.io/app-support/levainly/">
+  <meta property="og:image" content="https://fishermartyn.github.io/app-support/levainly/assets/levainly-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="calculator.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does a sourdough baking schedule from an oven-out time work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose when you want the bread out of the oven. Levainly works backward through baking, cold retard, shaping, bulk fermentation, mixing, autolyse, and feeding the levain. Dough temperature and levain percentage inform the estimate; the dough's actual rise should always guide your decisions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should a sourdough starter tracker record?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A useful starter log records each feeding's ratio, flour and water amounts, temperature, and peak time. Levainly keeps that history on your iPhone, schedules feeding reminders, and uses marked peaks to refine future peak estimates."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Levainly calculate my bread baking end time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Start with a desired oven-out time to work backward, or choose a start time to see the estimated finish. The timeline includes folds, fermentation, proofing, and baking, with local step alerts when you start the bake."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the sourdough calculator count flour and water inside the levain?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Hydration is total water divided by total flour, including the water and flour carried by the levain. The results subtract those levain components from the flour and water you add to the bowl, preventing double counting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the free sourdough calculator private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It runs entirely in your browser with no account, analytics, cookies, or server requests. Your formula is not saved or sent anywhere. Copy and print happen only when you choose those buttons."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="review-banner">
+    <span class="status-dot" aria-hidden="true"></span>
+    <strong>Levainly for iOS is in App Review.</strong>
+    <span>Not yet available to download.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Levainly home">
+      <img src="assets/levainly-icon.png" width="44" height="44" alt="">
+      <span>Levainly</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#screens">The app</a>
+      <a href="#calculator">Free calculator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve founder price</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Sourdough, on your time</p>
+        <h1 id="hero-title">From starter feedings to oven-out time — <span>one continuous sourdough plan.</span></h1>
+        <p class="hero-lede">Tell Levainly when you want bread. It works backward through feeding, folding, fermenting, and baking, then keeps the plan and your starter history together on your iPhone.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve the founder price &mdash; no charge today</a>
+          <a class="button button-secondary" href="#calculator">Try the free calculator</a>
+        </div>
+        <ul class="reservation-notes" aria-label="Reservation details">
+          <li>Email reservation</li>
+          <li>Launch notification</li>
+          <li>No payment today</li>
+        </ul>
+        <p class="fine-print">The reservation button opens a pre-addressed email. Send it to register your interest; there is no checkout or obligation to buy.</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <a class="phone hero-phone" href="assets/planner.png" aria-label="View full Levainly bake planner screenshot">
+          <img src="assets/planner.png" width="1320" height="2868" alt="Levainly bake planner set to a 7 PM oven-out time, with feeding, autolyse, and fermentation steps calculated backward." fetchpriority="high">
+        </a>
+        <div class="hero-caption">
+          <span class="caption-mark" aria-hidden="true">↳</span>
+          <span>Start with <strong>out of the oven.</strong><br>Levainly fills in the rest.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Product principles">
+      <div><strong>Oven-out first</strong><span>A schedule built around your day</span></div>
+      <div><strong>Private by design</strong><span>Your baking data stays on your iPhone</span></div>
+      <div><strong>Guidance, not guesswork</strong><span>Estimates informed by your starter history</span></div>
+    </section>
+
+    <section class="section schedule-section" id="how-it-works" aria-labelledby="schedule-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">A timeline that starts at the end</p>
+          <h2 id="schedule-title">Dinner at 7? Start there.</h2>
+        </div>
+        <p>Instead of adding hours and hoping dinner lines up, choose your oven-out time. Levainly arranges the whole bake backward, informed by dough temperature, levain percentage, folds, and cold retard.</p>
+      </div>
+      <ol class="schedule-steps">
+        <li><span>01</span><strong>Feed the levain</strong><small>Build it before mixing</small></li>
+        <li><span>02</span><strong>Autolyse &amp; mix</strong><small>Bring the dough together</small></li>
+        <li><span>03</span><strong>Stretch &amp; fold</strong><small>Every fold in the timeline</small></li>
+        <li><span>04</span><strong>Shape &amp; retard</strong><small>Room or cold proof</small></li>
+        <li><span>05</span><strong>Preheat &amp; bake</strong><small>Lid on, then lid off</small></li>
+        <li><span>06</span><strong>Oven out</strong><small>Right when you planned</small></li>
+      </ol>
+      <p class="dough-note"><span aria-hidden="true">●</span> Fermentation estimates are a starting point. Your dough, not the clock, has the final say.</p>
+    </section>
+
+    <section class="section feature-section" aria-labelledby="features-title">
+      <div class="section-heading">
+        <p class="eyebrow">One home for the whole bake</p>
+        <h2 id="features-title">Less mental arithmetic. More attention to the dough.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M4 4l2 2M20 4l-2 2"/></svg>
+          </div>
+          <h3>Step-by-step reminders</h3>
+          <p>Start the bake and get local alerts for folds, shaping, preheating, and baking. See what is happening now and what comes next.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-4 7a4 4 0 0 0 3.5 6h5a4 4 0 0 0 3.5-6l-4-7V3M8 15h8"/></svg>
+          </div>
+          <h3>A starter that has a history</h3>
+          <p>Log feeding ratios, temperature, and peaks. Set feeding reminders and let recorded peaks inform the next estimate instead of starting from zero each time.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h2M14 11h1M9 15h2M14 15h1M9 19h2M14 19h1"/></svg>
+          </div>
+          <h3>Baker's math without double counting</h3>
+          <p>Scale by dough weight and control hydration, levain, salt, levain hydration, and add-ins. Flour and water inside the levain are always accounted for.</p>
+          <a class="text-link" href="#calculator">Calculate a formula <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/><path d="m15 17 1.5 1.5L20 15"/></svg>
+          </div>
+          <h3>A journal that makes the next loaf better</h3>
+          <p>Keep crumb photos, ratings, tags, dough temperature, and notes together. Remember what produced open crumb, a great ear, or an over-proofed loaf.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="screens-section" id="screens" aria-labelledby="screens-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">The current iOS build</p>
+          <h2 id="screens-title">Real screens. The whole rhythm of a bake.</h2>
+        </div>
+        <p>These are actual Levainly app screens, not mockups. The app is currently in App Review and is not yet available to download.</p>
+      </div>
+      <div class="screenshot-grid" aria-label="Levainly app screenshots">
+        <figure>
+          <a class="phone screenshot-phone" href="assets/bake-timeline.png" aria-label="View full bake timeline screenshot">
+            <img src="assets/bake-timeline.png" width="1320" height="2868" alt="Active bake timeline showing the current stretch and fold, the next alert, and completed steps.">
+          </a>
+          <figcaption><strong>Follow the live plan</strong><span>Current step, next alert, full timeline</span></figcaption>
+        </figure>
+        <figure>
+          <a class="phone screenshot-phone" href="assets/starter-history.png" aria-label="View full starter tracker screenshot">
+            <img src="assets/starter-history.png" width="1320" height="2868" alt="Starter detail showing feeding ratio, estimated peak based on recorded history, and a feeding reminder.">
+          </a>
+          <figcaption><strong>Learn your starter</strong><span>Feeding history, peaks, and care reminders</span></figcaption>
+        </figure>
+        <figure>
+          <a class="phone screenshot-phone" href="assets/app-calculator.png" aria-label="View full in-app calculator screenshot">
+            <img src="assets/app-calculator.png" width="1320" height="2868" alt="Levainly baker's percentage calculator showing dough weight, flour, water, levain, and salt.">
+          </a>
+          <figcaption><strong>Scale with confidence</strong><span>Levain flour and water included</span></figcaption>
+        </figure>
+        <figure>
+          <a class="phone screenshot-phone" href="assets/bake-journal.png" aria-label="View full bake journal screenshot">
+            <img src="assets/bake-journal.png" width="1320" height="2868" alt="Bake journal with crumb photos, loaf names, ratings, and outcome tags such as open crumb and over-proofed.">
+          </a>
+          <figcaption><strong>Remember every loaf</strong><span>Photos, ratings, outcomes, and notes</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="section-heading split-heading calculator-heading">
+        <div>
+          <p class="eyebrow">Free, no sign-up, works in your browser</p>
+          <h2 id="calculator-title">Sourdough calculator with levain flour &amp; water included.</h2>
+        </div>
+        <p>Enter your target dough weight and baker's percentages. The flour and water results are exactly what you add to the bowl; the levain's contribution is already subtracted.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <form class="formula-panel" id="formula-form">
+          <div class="panel-heading">
+            <h3>Your formula</h3>
+            <span>Live calculation</span>
+          </div>
+          <div class="field-grid">
+            <label class="field field-wide" for="dough-weight">
+              <span class="field-label">Target dough weight</span>
+              <span class="input-wrap"><input id="dough-weight" name="doughWeight" type="number" inputmode="decimal" min="0.1" step="1" value="1800" required><span class="unit">g</span></span>
+            </label>
+            <label class="field" for="hydration">
+              <span class="field-label">Hydration</span>
+              <span class="input-wrap"><input id="hydration" name="hydration" type="number" inputmode="decimal" min="0" step="0.5" value="75" required><span class="unit">%</span></span>
+            </label>
+            <label class="field" for="levain">
+              <span class="field-label">Levain <small>of total flour</small></span>
+              <span class="input-wrap"><input id="levain" name="levain" type="number" inputmode="decimal" min="0" step="0.5" value="20" required><span class="unit">%</span></span>
+            </label>
+            <label class="field" for="salt">
+              <span class="field-label">Salt</span>
+              <span class="input-wrap"><input id="salt" name="salt" type="number" inputmode="decimal" min="0" step="0.1" value="2" required><span class="unit">%</span></span>
+            </label>
+            <label class="field" for="levain-hydration">
+              <span class="field-label">Levain hydration</span>
+              <span class="input-wrap"><input id="levain-hydration" name="levainHydration" type="number" inputmode="decimal" min="0" step="1" value="100" required><span class="unit">%</span></span>
+            </label>
+            <label class="field field-wide" for="add-ins">
+              <span class="field-label">Add-ins <small>seeds, nuts, oil, cheese</small></span>
+              <span class="input-wrap"><input id="add-ins" name="addIns" type="number" inputmode="decimal" min="0" step="0.5" value="0" required><span class="unit">%</span></span>
+            </label>
+          </div>
+          <p class="formula-note">All percentages are relative to <strong>total flour</strong>, including flour inside the levain. Add-ins count toward dough weight, not hydration.</p>
+          <button class="button button-primary calculate-button" type="submit">Calculate formula</button>
+          <button class="text-button" id="reset-formula" type="button">Reset to the example</button>
+          <noscript><p class="noscript-note">Enable JavaScript to use this calculator. It runs locally and makes no network requests.</p></noscript>
+        </form>
+
+        <div class="results-panel" id="results-panel">
+          <div class="panel-heading">
+            <h3>Add to your bowl</h3>
+            <span id="result-total">1,800 g dough</span>
+          </div>
+          <div class="formula-warning" id="formula-warning" role="alert" hidden></div>
+          <div id="valid-results">
+            <dl class="ingredient-list">
+              <div><dt><span class="ingredient-dot flour-dot" aria-hidden="true"></span>Flour</dt><dd id="result-flour">915 g</dd></div>
+              <div><dt><span class="ingredient-dot water-dot" aria-hidden="true"></span>Water</dt><dd id="result-water">661 g</dd></div>
+              <div><dt><span class="ingredient-dot levain-dot" aria-hidden="true"></span>Levain</dt><dd id="result-levain">203 g</dd></div>
+              <div><dt><span class="ingredient-dot salt-dot" aria-hidden="true"></span>Salt</dt><dd id="result-salt">20 g</dd></div>
+              <div><dt><span class="ingredient-dot addins-dot" aria-hidden="true"></span>Add-ins</dt><dd id="result-addins">0 g</dd></div>
+            </dl>
+            <div class="levain-breakdown">
+              <h4>Already inside your levain</h4>
+              <p id="levain-parts"><strong>102 g flour</strong> + <strong>102 g water</strong></p>
+              <p id="dough-totals">Total flour 1,017 g · Total water 763 g</p>
+            </div>
+            <p class="rounding-note">Amounts are rounded to the nearest gram, so displayed rows may differ from the target by a gram.</p>
+            <div class="calculator-actions">
+              <button class="button button-light" id="copy-results" type="button">Copy formula</button>
+              <button class="button button-outline-light" id="print-results" type="button">Print</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <p class="calculator-privacy">No analytics. No cookies. No form backend. Your numbers stay in this browser tab and are not saved or sent anywhere.</p>
+    </section>
+
+    <section class="section founder-section" id="founder" aria-labelledby="founder-title">
+      <div class="founder-card">
+        <div class="founder-copy">
+          <p class="eyebrow">For the first Levainly bakers</p>
+          <h2 id="founder-title">Founder access. One payment.</h2>
+          <p>Reserve the <strong>$14.99 founder lifetime price</strong> by email. When the app is approved, you will receive a launch notification with purchase instructions. Pay through the App Store only if you decide it is right for you.</p>
+          <a class="button button-primary" href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve the founder price &mdash; no charge today</a>
+          <p class="fine-print">Your mail app will open with the subject “Levainly Founder Access.” Send that email to reserve. No payment details, account, or obligation.</p>
+        </div>
+        <div class="price-block" aria-label="Founder lifetime access costs 14 dollars and 99 cents">
+          <span>Founder lifetime</span>
+          <strong><sup>$</sup>14.99</strong>
+          <small>one-time purchase</small>
+          <hr>
+          <p><strong>Current status</strong><br>iOS app in App Review<br>Not yet downloadable</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="eyebrow">Practical answers</p>
+        <h2 id="faq-title">Sourdough schedule, starter &amp; calculator FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How does a sourdough baking schedule from an oven-out time work?</summary>
+          <p>Choose when you want the bread out of the oven. Levainly works backward through baking, cold retard, shaping, bulk fermentation, mixing, autolyse, and feeding the levain. Dough temperature and levain percentage inform the estimate; the dough's actual rise should always guide your decisions.</p>
+        </details>
+        <details>
+          <summary>What should a sourdough starter tracker record?</summary>
+          <p>A useful starter log records each feeding's ratio, flour and water amounts, temperature, and peak time. Levainly keeps that history on your iPhone, schedules feeding reminders, and uses marked peaks to refine future peak estimates. A ratio such as 1:2:2 means one part starter to two parts flour and two parts water by weight.</p>
+        </details>
+        <details>
+          <summary>Can Levainly calculate my bread baking end time?</summary>
+          <p>Yes. Start with a desired oven-out time to work backward, or choose a start time to see the estimated finish. The timeline includes folds, fermentation, proofing, and baking, with local step alerts when you start the bake.</p>
+        </details>
+        <details>
+          <summary>Does the sourdough calculator count flour and water inside the levain?</summary>
+          <p>Yes. Hydration is total water divided by total flour, including the water and flour carried by the levain. For example, 200 g of levain at 100% hydration contains 100 g flour and 100 g water. The results subtract those components from the flour and water you add to the bowl, preventing double counting. If the levain alone contains more flour or water than the formula allows, the calculator warns you that the formula is impossible.</p>
+        </details>
+        <details>
+          <summary>Is the free sourdough calculator private?</summary>
+          <p>Yes. It runs entirely in your browser with no account, analytics, cookies, or server requests. Your formula is not saved or sent anywhere. Copy and print happen only when you choose those buttons. The founder-price link is separate: it opens your own email app, and nothing is sent until you choose to send the email.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <img src="assets/levainly-icon.png" width="72" height="72" alt="">
+      <p class="eyebrow">Your starter has a rhythm. Your bake can too.</p>
+      <h2 id="final-title">Bake on your time.</h2>
+      <p>Reserve Levainly founder lifetime access for $14.99 while the iOS app is in App Review.</p>
+      <a class="button button-primary" href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve the founder price &mdash; no charge today</a>
+      <span>Email reservation · Launch notification · No charge today</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><img src="assets/levainly-icon.png" width="36" height="36" alt=""><span>Levainly</span></a>
+      <p>A private sourdough companion for iPhone.</p>
+    </div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:ictfisher@gmail.com?subject=Levainly">Contact</a>
+    </div>
+    <p class="footer-note">This website uses no analytics, cookies, or tracking. Calculator inputs never leave your browser.</p>
+  </footer>
+</body>
+</html>

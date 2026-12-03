@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fishermartyn.github.io/app-support/sitemap.xml
