@@ -145,6 +145,8 @@
       const netlifyPrivacy = form.querySelector("[data-waitlist-netlify-privacy]");
       const primary = doc.querySelector("[data-waitlist-primary]");
       const defaultLabel = submitButton.textContent;
+      const submittingMessage = form.getAttribute("data-submitting-message") || "Submitting your reservation…";
+      const errorMessage = form.getAttribute("data-error-message") || "We couldn't send your reservation. Try again, or use the email link below.";
       const trackedEvents = new Set();
 
       const trackOnce = (eventName) => {
@@ -164,9 +166,9 @@
         submitButton.textContent = state === "submitting" ? "Submitting…" : defaultLabel;
         fallback.hidden = state !== "error";
         status.textContent = {
-          submitting: "Submitting your reservation…",
+          submitting: submittingMessage,
           success: form.getAttribute("data-success-message"),
-          error: "We couldn't send your reservation. Try again, or use the email link below."
+          error: errorMessage
         }[state] || "";
       };
 
