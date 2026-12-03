@@ -1,0 +1,130 @@
+[hidden] { display: none !important; }
+
+.waitlist-form {
+  --waitlist-accent: #a8561c;
+  --waitlist-border: #cfc0aa;
+  --waitlist-input: #fffcf6;
+  --waitlist-ink: #29231e;
+  --waitlist-muted: #756b61;
+  --waitlist-error: #8b3218;
+  --waitlist-success: #526c1f;
+  width: 100%;
+  max-width: 620px;
+  margin: 20px 0 0;
+  text-align: left;
+}
+
+.waitlist-form[data-product="notedock"] {
+  --waitlist-accent: #4c369f;
+  --waitlist-border: #c5bdd6;
+  --waitlist-input: #fbfaf7;
+  --waitlist-ink: #191722;
+  --waitlist-muted: #66616f;
+  --waitlist-error: #8b3218;
+  --waitlist-success: #3f6825;
+}
+
+.waitlist-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.waitlist-email {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.waitlist-email > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--waitlist-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.waitlist-email input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 15px;
+  border: 1px solid var(--waitlist-border);
+  border-radius: 12px;
+  outline: 0;
+  background: var(--waitlist-input);
+  color: var(--waitlist-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.waitlist-email input:focus-visible {
+  border-color: var(--waitlist-accent);
+  outline: 3px solid var(--waitlist-accent);
+  outline-offset: 2px;
+}
+
+.waitlist-email input[readonly] { opacity: 0.75; }
+
+.waitlist-submit {
+  flex: 0 0 auto;
+  min-height: 52px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.waitlist-submit:disabled {
+  cursor: wait;
+  opacity: 0.75;
+  transform: none;
+}
+
+.waitlist-privacy,
+.waitlist-status {
+  margin: 10px 0 0;
+  color: var(--waitlist-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.waitlist-privacy a,
+.waitlist-fallback {
+  color: var(--waitlist-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.waitlist-form[data-state="error"] .waitlist-status { color: var(--waitlist-error); }
+.waitlist-form[data-state="success"] .waitlist-status {
+  color: var(--waitlist-success);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.waitlist-fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.waitlist-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .waitlist-form { margin-inline: auto; }
+  .waitlist-controls { flex-direction: column; align-items: stretch; }
+  .waitlist-email input,
+  .waitlist-submit { width: 100%; min-height: 52px; }
+}

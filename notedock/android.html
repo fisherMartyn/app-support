@@ -8,7 +8,10 @@
   <title>Notedock for Android — Your Note Station, thoughtfully docked</title>
   <link rel="icon" type="image/png" href="assets/notedock-icon.png">
   <link rel="stylesheet" href="android.css">
+  <link rel="stylesheet" href="../assets/waitlist.css">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b9c7640a-a80a-41ec-ae24-7e997b20aaf3"></script>
+  <script src="../assets/waitlist-config.js" defer></script>
+  <script src="../assets/waitlist.js" defer></script>
   <script src="android.js" defer></script>
 </head>
 <body>
@@ -37,9 +40,26 @@
         <h1>Your Note Station,<br><em>thoughtfully docked.</em></h1>
         <p class="hero-lede">A focused Android home for the notes on your own NAS. Notedock is an <strong>independent, unofficial client compatible with Synology Note Station</strong>—built around offline access, Markdown, portable exports, and respect for your data.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="mailto:ictfisher@gmail.com?subject=Notedock%20Android%20Tester&amp;body=Hello%20Fisher%2C%0D%0A%0D%0AI%20would%20like%20to%20apply%20for%20Android%20closed%20testing%20or%20reserve%20founder%20access.%0D%0A%0D%0ADevice%20and%20Android%20version%3A%0D%0ANAS%20model%20and%20DSM%20version%3A%0D%0ANote%20Station%20version%3A%0D%0AHow%20I%20use%20Note%20Station%20(devices%2C%20library%20size%2C%20offline%20needs)%3A%0D%0AI%20can%20test%20for%2014%20consecutive%20days%20(yes%2Fno)%3A%0D%0A%0D%0AI%20understand%20that%20I%20must%20not%20send%20my%20NAS%20password%2C%20API%20keys%2C%20session%20tokens%2C%202FA%20codes%2C%20or%20private%20note%20content.">Apply to test <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" data-waitlist-primary href="mailto:ictfisher@gmail.com?subject=Notedock%20Android%20Tester&amp;body=Hello%20Fisher%2C%0D%0A%0D%0AI%20would%20like%20to%20apply%20for%20Android%20closed%20testing%20or%20reserve%20founder%20access.%0D%0A%0D%0ADevice%20and%20Android%20version%3A%0D%0ANAS%20model%20and%20DSM%20version%3A%0D%0ANote%20Station%20version%3A%0D%0AHow%20I%20use%20Note%20Station%20(devices%2C%20library%20size%2C%20offline%20needs)%3A%0D%0AI%20can%20test%20for%2014%20consecutive%20days%20(yes%2Fno)%3A%0D%0A%0D%0AI%20understand%20that%20I%20must%20not%20send%20my%20NAS%20password%2C%20API%20keys%2C%20session%20tokens%2C%202FA%20codes%2C%20or%20private%20note%20content.">Apply to test <span aria-hidden="true">↗</span></a>
           <a class="button button-quiet" href="#founder">Reserve founder access</a>
         </div>
+        <form class="waitlist-form" data-waitlist-form data-product="notedock" data-cta-event="notedock_cta_click" data-success-event="notedock_reservation_success" data-success-message="You're on the Notedock interest list. Testing invitations are not live yet." data-state="idle" aria-busy="false" hidden>
+          <input type="hidden" name="product" value="notedock">
+          <input type="hidden" name="source" value="notedock-android-hero">
+          <div class="waitlist-honeypot" aria-hidden="true">
+            <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="waitlist-controls" data-waitlist-controls>
+            <label class="waitlist-email" for="notedock-reservation-email">
+              <span>Email address</span>
+              <input id="notedock-reservation-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <button class="button button-primary waitlist-submit" type="submit">Join the interest list</button>
+          </div>
+          <p class="waitlist-privacy"><span data-waitlist-google-privacy>By joining, you agree that Google will process your email for testing or founder reservations and notifications (<a href="https://policies.google.com/privacy">Google privacy policy</a>).</span><span data-waitlist-formspree-privacy hidden>By joining, you agree that Formspree will process your email for testing or founder reservations and notifications (<a href="https://formspree.io/legal/privacy-policy/">Formspree privacy policy</a>).</span><span data-waitlist-netlify-privacy hidden>By joining, you agree that Netlify will process your email for testing or founder reservations and notifications (<a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>).</span> Do not send passwords, API keys, tokens, NAS details, or private notes. Umami EU analytics never receives your email.</p>
+          <p class="waitlist-status" data-waitlist-status role="status" aria-live="polite" aria-atomic="true"></p>
+          <a class="waitlist-fallback" data-waitlist-fallback href="mailto:ictfisher@gmail.com?subject=Notedock%20Android%20Tester" hidden>Continue with your email app instead</a>
+        </form>
         <p class="microcopy">No charge today. No payment details. Applying registers interest; test invitations are not live yet.</p>
       </div>
 
@@ -189,7 +209,7 @@
         <h2>Know what leaves your device.</h2>
       </div>
       <div class="privacy-grid">
-        <article><h3>Your application email</h3><p>Your message goes to the developer’s Gmail mailbox and is used only to respond, assess test coverage, and manage your testing or founder-access request. Do not include secrets or private note content.</p></article>
+        <article><h3>Your reservation or application email</h3><p>In Google Forms mode, continuing opens a Google Form with your email, product, and page source prefilled; Google processes the information you submit there under the <a href="https://policies.google.com/privacy">Google privacy policy</a>. Email links instead open your own mail app and send to the developer’s Gmail mailbox. These channels are used only to respond, assess test coverage, and manage your testing or founder-access request. Never include passwords, API keys, tokens, NAS details, or private notes in the one-click form.</p></article>
         <article><h3>Your notes and NAS</h3><p>The Android client stores a local copy for offline use and communicates with your NAS directly or through the QuickConnect route you choose. Login secrets are encrypted with Android Keystore-backed storage.</p></article>
         <article><h3>Optional third-party AI</h3><p>If you configure AI, semantic search, or OCR, relevant content can be sent to the provider and endpoint you select. These features are optional; their consent and disclosure flows must pass the release gate.</p></article>
       </div>
@@ -217,7 +237,7 @@
     <div class="shell footer-main">
       <div class="footer-brand">
         <a class="brand" href="#top"><img src="assets/notedock-icon.png" alt="" width="44" height="44"><span>Notedock</span></a>
-        <p>Independent software by Fisher.<br>Made for your existing Note Station library.</p>
+        <p>Independent software by fisherMartyn.<br>Made for your existing Note Station library.</p>
       </div>
       <div class="footer-links"><span>EXPLORE</span><a href="#principles">Why Notedock</a><a href="#testing">Closed testing</a><a href="#founder">Planned pricing</a></div>
       <div class="footer-links"><span>CONTACT</span><a href="mailto:ictfisher@gmail.com?subject=Notedock%20Android%20Tester">Apply by email</a><a href="#privacy">Privacy &amp; safety</a><a href="#faq">FAQ</a></div>

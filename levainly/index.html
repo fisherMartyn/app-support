@@ -15,7 +15,10 @@
   <meta property="og:url" content="https://fishermartyn.github.io/app-support/levainly/">
   <meta property="og:image" content="https://fishermartyn.github.io/app-support/levainly/assets/levainly-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/waitlist.css">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b9c7640a-a80a-41ec-ae24-7e997b20aaf3"></script>
+  <script src="../assets/waitlist-config.js" defer></script>
+  <script src="../assets/waitlist.js" defer></script>
   <script src="calculator.js" defer></script>
   <script type="application/ld+json">
   {
@@ -96,15 +99,32 @@
         <h1 id="hero-title">From starter feedings to oven-out time — <span>one continuous sourdough plan.</span></h1>
         <p class="hero-lede">Tell Levainly when you want bread. It works backward through feeding, folding, fermenting, and baking, then keeps the plan and your starter history together on your iPhone.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve the founder price &mdash; no charge today</a>
+          <a class="button button-primary" data-waitlist-primary href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access">Reserve the founder price &mdash; no charge today</a>
           <a class="button button-secondary" href="#calculator">Try the free calculator</a>
         </div>
+        <form class="waitlist-form" data-waitlist-form data-product="levainly" data-cta-event="levainly_cta_click" data-success-event="levainly_reservation_success" data-success-message="Reservation received. We'll email you when Levainly is available." data-state="idle" aria-busy="false" hidden>
+          <input type="hidden" name="product" value="levainly">
+          <input type="hidden" name="source" value="levainly-hero">
+          <div class="waitlist-honeypot" aria-hidden="true">
+            <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="waitlist-controls" data-waitlist-controls>
+            <label class="waitlist-email" for="levainly-reservation-email">
+              <span>Email address</span>
+              <input id="levainly-reservation-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <button class="button button-primary waitlist-submit" type="submit">Reserve founder price</button>
+          </div>
+          <p class="waitlist-privacy"><span data-waitlist-google-privacy>By reserving, you agree that Google will process your email for this reservation and launch notifications (<a href="https://policies.google.com/privacy">Google privacy policy</a>).</span><span data-waitlist-formspree-privacy hidden>By reserving, you agree that Formspree will process your email for this reservation and launch notifications (<a href="https://formspree.io/legal/privacy-policy/">Formspree privacy policy</a>).</span><span data-waitlist-netlify-privacy hidden>By reserving, you agree that Netlify will process your email for this reservation and launch notifications (<a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>).</span> Umami EU analytics never receives your email.</p>
+          <p class="waitlist-status" data-waitlist-status role="status" aria-live="polite" aria-atomic="true"></p>
+          <a class="waitlist-fallback" data-waitlist-fallback href="mailto:ictfisher@gmail.com?subject=Levainly%20Founder%20Access" hidden>Reserve with your email app instead</a>
+        </form>
         <ul class="reservation-notes" aria-label="Reservation details">
           <li>Email reservation</li>
           <li>Launch notification</li>
           <li>No payment today</li>
         </ul>
-        <p class="fine-print">The reservation button opens a pre-addressed email. Send it to register your interest; there is no checkout or obligation to buy.</p>
+        <p class="fine-print">Use the one-click form when available, or any founder-price email link to open a pre-addressed message. There is no checkout or obligation to buy.</p>
       </div>
 
       <div class="hero-visual">
@@ -339,7 +359,7 @@
         </details>
         <details>
           <summary>Is the free sourdough calculator private?</summary>
-          <p>Yes. Your formula stays in your browser and is never included in analytics events. This site uses privacy-friendly Umami analytics hosted in the EU to count page visits and button events without cookies. Copy and print happen only when you choose those buttons. The founder-price link is separate: it opens your own email app, and nothing is sent until you choose to send the email.</p>
+          <p>Yes. Your formula stays in your browser and is never included in analytics events. This site uses privacy-friendly Umami analytics hosted in the EU to count page visits and button events without cookies. Copy and print happen only when you choose those buttons. Founder-price email links open your own email app, and nothing is sent until you choose to send. When the one-click form is available, its configured provider (Google or Formspree) processes only your reservation email, product, and page source for reservations and notifications; your email is never included in analytics.</p>
         </details>
       </div>
     </section>
