@@ -1,4 +1,16 @@
 (() => {
+  const analyticsEvents = new Set();
+  const trackOnce = (eventName) => {
+    if (analyticsEvents.has(eventName)) return;
+    analyticsEvents.add(eventName);
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(eventName);
+    }
+  };
+  document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+    link.addEventListener("click", () => trackOnce("notedock_cta_click"));
+  });
+
   const button = document.querySelector("[data-copy-application]");
   const status = document.querySelector("[data-copy-status]");
   if (!button || !status) return;
@@ -27,6 +39,7 @@ I understand that I must not send my NAS password, API keys, session tokens, 2FA
   };
 
   button.addEventListener("click", async () => {
+    trackOnce("notedock_copy_application");
     let copied = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {

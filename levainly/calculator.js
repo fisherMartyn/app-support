@@ -115,6 +115,16 @@
     const wholeNumber = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
     const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
     let latest = null;
+    let calculatorInteracted = false;
+    const analyticsEvents = new Set();
+
+    function trackOnce(eventName) {
+      if (analyticsEvents.has(eventName)) return;
+      analyticsEvents.add(eventName);
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName);
+      }
+    }
 
     function grams(value) {
       return `${wholeNumber.format(Math.round(value))} g`;
@@ -197,6 +207,7 @@
       output.levainParts.append(flourPart, document.createTextNode(" + "), waterPart);
       output.totals.textContent = `Total flour ${grams(amounts.totalFlour)} · Total water ${grams(amounts.totalWater)}`;
       copyStatus.textContent = "";
+      if (calculatorInteracted) trackOnce("levainly_calculator_complete");
     }
 
     function formulaText() {
@@ -242,9 +253,13 @@
       if (!copied) throw new Error("Copy command was unavailable");
     }
 
-    form.addEventListener("input", update);
+    form.addEventListener("input", () => {
+      calculatorInteracted = true;
+      update();
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      calculatorInteracted = true;
       update();
     });
     document.getElementById("reset-formula").addEventListener("click", () => {
@@ -261,6 +276,9 @@
       }
     });
     document.getElementById("print-results").addEventListener("click", () => window.print());
+    document.querySelectorAll('a[href^="mailto:"][href*="Levainly%20Founder%20Access"]').forEach((link) => {
+      link.addEventListener("click", () => trackOnce("levainly_cta_click"));
+    });
     update();
   }
 
