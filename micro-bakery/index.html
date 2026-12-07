@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline micro-bakery planning prototype for one fixed recipe and one production day. Apply to compare it with a historical production day. Estimates are not guaranteed; this is not a ready-made SaaS product.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#edf2f3">
+  <title>Micro Bakery Planner — Offline Historical-Day Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/waitlist.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b9c7640a-a80a-41ec-ae24-7e997b20aaf3"></script>
+  <script src="../assets/waitlist-config.js" defer></script>
+  <script src="../assets/waitlist.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header no-print">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Micro Bakery Planner test overview">
+        <span class="brand-mark" aria-hidden="true">MB</span>
+        <span>Micro Bakery <small>Offline prototype</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#prototype">Prototype</a>
+        <a href="#scope">Test scope</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="button button-small button-outline" data-umami-event="micro_bakery_tester_apply_click" href="#apply">Apply to test</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Historical production-day test</p>
+        <h1 id="hero-title">One bake day.<br><em>One visible plan.</em></h1>
+        <p class="hero-lede">Test an <strong>offline prototype</strong> that turns one fixed sourdough recipe and one production day into ingredient totals, a levain build, oven batches, and a reverse schedule.</p>
+        <div class="hero-actions no-print">
+          <a class="button button-primary" data-umami-event="micro_bakery_prototype_open" href="planner/" target="_blank" rel="noopener">Open the offline prototype <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" data-umami-event="micro_bakery_tester_apply_click" href="#apply">Apply with a historical day</a>
+        </div>
+        <ul class="hero-notes" aria-label="Prototype limits">
+          <li>One fixed recipe</li>
+          <li>One production day</li>
+          <li>One oven</li>
+        </ul>
+        <p class="fine-print"><strong>Planning estimates, not a guarantee.</strong> This is a test prototype, not a ready-made SaaS product, hosted production service, or promise of better results.</p>
+      </div>
+
+      <div class="prototype-card" aria-label="Fixed recipe prototype summary">
+        <div class="prototype-card-top"><span>PRODUCTION WORKSHEET / 01</span><span>OFFLINE</span></div>
+        <div class="recipe-heading">
+          <p>FIXED RECIPE</p>
+          <h2>Sourdough</h2>
+          <span>One recipe · one production day</span>
+        </div>
+        <dl class="recipe-metrics">
+          <div><dt>Hydration</dt><dd>75%</dd></div>
+          <div><dt>Levain</dt><dd>20%</dd></div>
+          <div><dt>Salt</dt><dd>2%</dd></div>
+          <div><dt>Levain build</dt><dd>1:5:5</dd></div>
+        </dl>
+        <ol class="workflow-list">
+          <li><span>01</span><strong>Enter an aggregate quantity</strong><small>No individual customer orders</small></li>
+          <li><span>02</span><strong>Set oven capacity and timings</strong><small>Your assumptions stay in the browser</small></li>
+          <li><span>03</span><strong>Review and print the worksheet</strong><small>Compare it with what actually happened</small></li>
+        </ol>
+        <p class="estimate-badge">ESTIMATES ONLY<br>NOT A GUARANTEE</p>
+      </div>
+    </section>
+
+    <section class="scope-strip" aria-label="Prototype status">
+      <div class="shell scope-strip-grid">
+        <div><strong>Offline calculation</strong><span>No account or cloud sync</span></div>
+        <div><strong>Single-day scope</strong><span>No multi-day production calendar</span></div>
+        <div><strong>Historical testing</strong><span>Compare with a day already baked</span></div>
+        <div><strong>Not a hosted SaaS</strong><span>No live service or subscription</span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="prototype" aria-labelledby="prototype-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TRY THE ACTUAL PROTOTYPE</p>
+          <h2 id="prototype-title">Replay a day you already know.</h2>
+        </div>
+        <p>Use one historical production day so you can compare the generated worksheet with your original ingredient amounts, oven sequence, and timing. Do not use this prototype alone to change a live order.</p>
+      </div>
+      <div class="test-steps">
+        <article>
+          <span class="step-number">01 / OPEN</span>
+          <h3>Start with the fixed recipe.</h3>
+          <p>The prototype supports one sourdough formula: 75% hydration, 20% levain, 2% salt, and 100% levain hydration. It does not manage a recipe library.</p>
+        </article>
+        <article>
+          <span class="step-number">02 / ENTER</span>
+          <h3>Use aggregate production details.</h3>
+          <p>Enter total pieces, dough weight per piece, oven capacity, one production date, pickup time, and timing assumptions. Individual orders and customer records are not needed.</p>
+        </article>
+        <article>
+          <span class="step-number">03 / COMPARE</span>
+          <h3>Check the differences.</h3>
+          <p>Review ingredient totals, the levain split, full and partial oven loads, cooling, recovery, and packing. Print the worksheet and note where it differs from your real process.</p>
+        </article>
+      </div>
+      <div class="prototype-actions no-print">
+        <a class="button button-primary" data-umami-event="micro_bakery_prototype_open" href="planner/" target="_blank" rel="noopener">Open the prototype in a new tab <span aria-hidden="true">↗</span></a>
+        <p>No sign-up. The planner has no analytics and submits no production inputs.</p>
+      </div>
+    </section>
+
+    <section class="limits-section" id="scope" aria-labelledby="scope-title">
+      <div class="shell">
+        <div class="section-heading section-heading-light">
+          <div>
+            <p class="eyebrow">A DELIBERATELY NARROW TEST</p>
+            <h2 id="scope-title">What this prototype does—and does not do.</h2>
+          </div>
+          <p>The test is about the usefulness of a single-day, batch-aware worksheet. It is not validation of a complete bakery-management product.</p>
+        </div>
+        <div class="limits-grid">
+          <article>
+            <p class="column-label">IN THIS PROTOTYPE</p>
+            <ul class="check-list">
+              <li>One fixed sourdough recipe</li>
+              <li>One production day and one oven</li>
+              <li>Ingredient and levain calculations</li>
+              <li>Full and partial oven-load allocation</li>
+              <li>Reverse timing and a printable worksheet</li>
+            </ul>
+          </article>
+          <article>
+            <p class="column-label">OUTSIDE THIS PROTOTYPE</p>
+            <ul class="dash-list">
+              <li>Multiple recipes or production days</li>
+              <li>Customer, order, or contact management</li>
+              <li>Costs, inventory, labels, or food-safety guidance</li>
+              <li>Accounts, cloud storage, integrations, or live support</li>
+              <li>Guaranteed timing, output, savings, or business results</li>
+            </ul>
+          </article>
+        </div>
+        <p class="limits-note"><strong>This is not a ready-made SaaS product.</strong> It is an offline validation prototype. Applying for a test does not guarantee an invitation, further development, a launch, or any particular result.</p>
+      </div>
+    </section>
+
+    <section class="section shell apply-section" id="apply" aria-labelledby="apply-title">
+      <div class="apply-copy">
+        <p class="eyebrow">APPLY FOR A HISTORICAL-DAY TEST</p>
+        <h2 id="apply-title">Bring one past production day. Leave customer data out.</h2>
+        <p>Apply with your own email. If selected, you will run one historical production day through the prototype and compare the output with your original worksheet or notes.</p>
+        <div class="application-details">
+          <h3>Useful for the test</h3>
+          <ul>
+            <li>Aggregate quantity and dough weight per piece</li>
+            <li>Oven capacity and actual production timings</li>
+            <li>Where the generated plan matched or differed</li>
+          </ul>
+        </div>
+        <p class="data-warning"><strong>Do not send customer names, customer addresses, customer contact details, order contact details, or private production documents.</strong> Never use a customer's email address in this application. Aggregate quantities are sufficient.</p>
+      </div>
+      <div class="apply-form-panel no-print">
+        <p class="form-kicker">TESTER APPLICATION</p>
+        <h3>Request a test conversation.</h3>
+        <p>No payment or purchase. A tester place is not guaranteed.</p>
+        <a class="button button-primary waitlist-primary" data-waitlist-primary data-umami-event="micro_bakery_tester_email_click" href="mailto:ictfisher@gmail.com?subject=Micro%20Bakery%20Historical-Day%20Tester">Apply by email <span aria-hidden="true">↗</span></a>
+        <form class="waitlist-form" data-waitlist-form data-product="micro-bakery-tester" data-cta-event="micro_bakery_tester_application_click" data-success-event="micro_bakery_tester_application_success" data-success-message="Application received. A tester place is not guaranteed." data-submitting-message="Submitting your tester application…" data-error-message="We couldn't send your application. Try again, or use the email link below." data-state="idle" aria-busy="false" hidden>
+          <input type="hidden" name="product" value="micro-bakery-tester">
+          <input type="hidden" name="source" value="micro-bakery-historical-test">
+          <div class="waitlist-honeypot" aria-hidden="true">
+            <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="waitlist-controls" data-waitlist-controls>
+            <label class="waitlist-email" for="micro-bakery-tester-email">
+              <span>Your email address</span>
+              <input id="micro-bakery-tester-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <button class="button button-primary waitlist-submit" type="submit">Apply to test</button>
+          </div>
+          <p class="waitlist-privacy"><span data-waitlist-google-privacy>By applying, you agree that Google will process your email, product, and page source to respond about this test (<a href="https://policies.google.com/privacy">Google privacy policy</a>).</span><span data-waitlist-formspree-privacy hidden>By applying, you agree that Formspree will process your email, product, and page source to respond about this test (<a href="https://formspree.io/legal/privacy-policy/">Formspree privacy policy</a>).</span><span data-waitlist-netlify-privacy hidden>By applying, you agree that Netlify will process your email, product, and page source to respond about this test (<a href="https://www.netlify.com/privacy/">Netlify privacy policy</a>).</span> Your email must be your own, not a customer's or order contact's. Umami EU analytics never receives your email.</p>
+          <p class="waitlist-status" data-waitlist-status role="status" aria-live="polite" aria-atomic="true"></p>
+          <a class="waitlist-fallback" data-waitlist-fallback href="mailto:ictfisher@gmail.com?subject=Micro%20Bakery%20Historical-Day%20Tester" hidden>Apply with your email app instead</a>
+        </form>
+        <noscript><p class="noscript-note">JavaScript is unavailable. Use the email application link above.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section shell privacy-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow">PRIVACY &amp; TEST BOUNDARIES</p>
+          <h2 id="privacy-title">Only the minimum needed for the test.</h2>
+        </div>
+      </div>
+      <div class="privacy-grid">
+        <article>
+          <span>01 / PLANNER INPUTS</span>
+          <h3>Production details stay in the planner.</h3>
+          <p>Calculations run locally in your browser. The linked prototype has no accounts, analytics, browser storage, or network submission. Refreshing resets the example inputs. Print or save only through your own browser choices.</p>
+        </article>
+        <article>
+          <span>02 / YOUR APPLICATION</span>
+          <h3>Your email, product, and page source only.</h3>
+          <p>The application form submits only your own email, <code>micro-bakery-tester</code>, and the page source, plus an empty anti-spam field. The provider named beside the form processes it so we can respond and assess the test cohort. Do not add customer or order information.</p>
+        </article>
+        <article>
+          <span>03 / PAGE MEASUREMENT</span>
+          <h3>Named events without your data.</h3>
+          <p>This overview page uses privacy-friendly Umami analytics hosted in the EU to count page visits and button events without cookies. Event attributes contain event names only—never your email, planner inputs, historical production details, or customer information.</p>
+        </article>
+      </div>
+      <p class="privacy-note">The offline planner and this overview page are separate: the planner does not load Umami, while this overview does. External privacy links and the configured application provider have their own terms.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Micro Bakery Planner</strong><p>Offline prototype · One recipe · One production day · Not a guarantee</p></div>
+      <nav aria-label="Footer navigation" class="no-print"><a href="planner/" target="_blank" rel="noopener">Prototype</a><a href="#apply">Apply</a><a href="#privacy">Privacy</a></nav>
+      <p class="footer-note">Independent validation by fisherMartyn.<br>No ready-made SaaS or guaranteed outcome is being offered.</p>
+    </div>
+  </footer>
+</body>
+</html>

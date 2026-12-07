@@ -1,0 +1,806 @@
+/* Cool-toned production sheet: compact controls beside a printable worksheet. */
+:root {
+  color-scheme: light;
+  --bg: #edf2f3;
+  --surface: #ffffff;
+  --ink: #18292e;
+  --muted: #5c7075;
+  --line: #c8d4d6;
+  --accent: #176c60;
+  --accent-soft: #e0efeb;
+  --danger: #a43f2a;
+  --font-display: "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-data: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #101b1e;
+    --surface: #18272b;
+    --ink: #edf5f3;
+    --muted: #a9bcba;
+    --line: #3a5054;
+    --accent: #7bd2bd;
+    --accent-soft: #203f39;
+    --danger: #ffad98;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101b1e;
+  --surface: #18272b;
+  --ink: #edf5f3;
+  --muted: #a9bcba;
+  --line: #3a5054;
+  --accent: #7bd2bd;
+  --accent-soft: #203f39;
+  --danger: #ffad98;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding-block: 40px 64px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 720px;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.page-header,
+.workspace {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow,
+.section-index {
+  color: var(--accent);
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+}
+
+.intro {
+  max-width: 650px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.estimate-badge {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: 28px;
+}
+
+.controls {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+#planner-form {
+  display: grid;
+}
+
+.form-section,
+.recipe-section {
+  padding: 22px;
+}
+
+.form-section {
+  display: grid;
+  gap: 20px;
+}
+
+.section-heading {
+  display: grid;
+  gap: 5px;
+}
+
+.recipe-section {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 12px;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.field > span {
+  min-height: 2.4em;
+}
+
+.field small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 450;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.recipe-grid,
+.mix-list,
+.build-grid {
+  margin: 0;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.recipe-grid div,
+.mix-list div,
+.build-grid div {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recipe-grid dt,
+.mix-list dt,
+.build-grid dt {
+  color: var(--muted);
+}
+
+.recipe-grid dd,
+.mix-list dd,
+.build-grid dd {
+  margin: 0;
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fine-print {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.timing-section {
+  border-top: 1px solid var(--line);
+}
+
+.timing-section summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timing-section summary small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 450;
+  text-align: right;
+}
+
+.timing-grid {
+  padding: 4px 22px 22px;
+}
+
+.error-message {
+  margin: 0 22px 18px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--danger);
+  background: var(--surface);
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+.primary-button {
+  margin: 0 22px 22px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.secondary-button {
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.output-column,
+#plan-results {
+  min-width: 0;
+}
+
+.output-toolbar {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.output-toolbar p {
+  color: var(--muted);
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+#plan-results {
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.plan-header,
+.result-section,
+.plan-footer {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-header {
+  display: grid;
+  gap: 6px;
+}
+
+.plan-header h2 {
+  font-size: 1.65rem;
+}
+
+.plan-summary {
+  color: var(--muted);
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-section {
+  display: grid;
+  gap: 18px;
+}
+
+.result-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.result-heading > span {
+  color: var(--muted);
+  font-family: var(--font-data);
+  font-size: 0.68rem;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.total-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+}
+
+.total-item {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  padding: 18px;
+}
+
+.total-item + .total-item {
+  border-left: 1px solid var(--line);
+}
+
+.total-item > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.total-item strong {
+  font-family: var(--font-data);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.total-item small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.mix-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+}
+
+.mix-list div {
+  padding-bottom: 8px;
+  border-bottom: 1px dotted var(--line);
+}
+
+.time-chip {
+  padding: 4px 8px;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.build-grid div {
+  display: grid;
+  gap: 4px;
+}
+
+.build-grid dd {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.batch-list,
+.schedule-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.batch-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.batch-list li {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.batch-list li strong {
+  font-size: 0.8rem;
+}
+
+.batch-list li span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.schedule-list {
+  border-top: 1px solid var(--line);
+}
+
+.schedule-list li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule-time,
+.schedule-duration {
+  font-family: var(--font-data);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.schedule-time {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.schedule-stage {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.schedule-stage strong {
+  font-size: 0.83rem;
+}
+
+.schedule-stage span,
+.schedule-duration {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.plan-footer {
+  border-bottom: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.plan-footer strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-block: 28px 48px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .controls {
+    display: block;
+  }
+
+  #planner-form {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .form-section {
+    grid-row: span 2;
+  }
+
+  .recipe-section {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .timing-section {
+    border-left: 1px solid var(--line);
+  }
+
+  .timing-section summary small {
+    display: none;
+  }
+
+  .timing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #planner-error,
+  .primary-button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  body {
+    padding-block: 22px 36px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .estimate-badge {
+    padding: 7px 9px;
+    font-size: 0.6rem;
+  }
+
+  .intro {
+    font-size: 0.9rem;
+  }
+
+  #planner-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    grid-row: auto;
+  }
+
+  .recipe-section,
+  .timing-section {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .timing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plan-header,
+  .result-section,
+  .plan-footer {
+    padding: 20px 18px;
+  }
+
+  .total-grid,
+  .batch-list {
+    grid-template-columns: 1fr;
+  }
+
+  .total-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+
+  .total-item + .total-item {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .total-item small {
+    grid-column: 1 / -1;
+  }
+
+  .build-grid {
+    gap: 10px;
+  }
+
+  .build-grid div {
+    gap: 2px;
+  }
+
+  .build-grid dd {
+    font-size: 0.9rem;
+  }
+
+  .schedule-list li {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .schedule-duration {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 390px) {
+  .page-header {
+    display: grid;
+  }
+
+  .estimate-badge {
+    justify-self: start;
+  }
+
+  .output-toolbar p {
+    display: none;
+  }
+
+  .output-toolbar {
+    justify-content: flex-end;
+  }
+
+  .mix-list {
+    grid-template-columns: 1fr;
+  }
+
+  .build-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .build-grid div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --ink: #000000;
+    --muted: #333333;
+    --line: #999999;
+    --accent: #000000;
+    --accent-soft: #ffffff;
+  }
+
+  body {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-size: 10pt;
+  }
+
+  .no-print,
+  .intro,
+  .eyebrow {
+    display: none !important;
+  }
+
+  .page-header {
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom-width: 1px;
+  }
+
+  h1 {
+    font-size: 24pt;
+  }
+
+  .estimate-badge {
+    padding: 5px 8px;
+    border-color: #000000;
+    color: #000000;
+    font-size: 7pt;
+  }
+
+  .workspace {
+    display: block;
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  #plan-results {
+    border-top-width: 1px;
+  }
+
+  .plan-header,
+  .result-section,
+  .plan-footer {
+    padding: 12px 0;
+  }
+
+  .result-section,
+  .total-item,
+  .batch-list li,
+  .schedule-list li {
+    break-inside: avoid;
+  }
+
+  .total-item strong {
+    font-size: 15pt;
+  }
+
+  .schedule-list li {
+    padding: 6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

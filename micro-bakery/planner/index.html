@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Micro Bakery Planner — Offline Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../levainly/calculator.js" defer></script>
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Offline production worksheet</p>
+      <h1>Micro Bakery Planner</h1>
+      <p class="intro">Work back from pickup to ingredient totals, one levain build, and a batch-aware production schedule.</p>
+    </div>
+    <p class="estimate-badge">Planning estimates<br>Not a guarantee</p>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls no-print" aria-label="Planner inputs">
+      <form id="planner-form" novalidate>
+        <section class="form-section" aria-labelledby="order-heading">
+          <div class="section-heading">
+            <p class="section-index">Order & oven</p>
+            <h2 id="order-heading">Set the production target</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field" for="order-quantity">
+              <span>Order quantity <small>pieces</small></span>
+              <input id="order-quantity" name="order-quantity" type="number" value="12" min="1" step="1" inputmode="numeric" required>
+            </label>
+            <label class="field" for="dough-weight">
+              <span>Dough weight <small>g per piece</small></span>
+              <input id="dough-weight" name="dough-weight" type="number" value="800" min="1" step="1" inputmode="decimal" required>
+            </label>
+            <label class="field" for="oven-capacity">
+              <span>Oven capacity <small>pieces per bake</small></span>
+              <input id="oven-capacity" name="oven-capacity" type="number" value="4" min="1" step="1" inputmode="numeric" required>
+            </label>
+            <label class="field" for="production-date">
+              <span>Production date</span>
+              <input id="production-date" name="production-date" type="date" value="2026-12-04" required>
+            </label>
+            <label class="field" for="pickup-time">
+              <span>Pickup time <small>24-hour</small></span>
+              <input id="pickup-time" name="pickup-time" type="time" value="18:00" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="recipe-section" aria-labelledby="recipe-heading">
+          <p class="section-index">Fixed recipe</p>
+          <h2 id="recipe-heading">Sourdough</h2>
+          <dl class="recipe-grid">
+            <div><dt>Hydration</dt><dd>75%</dd></div>
+            <div><dt>Levain</dt><dd>20%</dd></div>
+            <div><dt>Salt</dt><dd>2%</dd></div>
+            <div><dt>Levain hydration</dt><dd>100%</dd></div>
+          </dl>
+          <p class="fine-print">Baker percentages use total flour, including flour in the levain. The levain build uses a 1:5:5 seed:flour:water ratio.</p>
+        </section>
+
+        <details class="timing-section">
+          <summary>
+            <span>Timing assumptions</span>
+            <small>Prep, bake, cooling & buffers</small>
+          </summary>
+          <div class="field-grid timing-grid">
+            <label class="field" for="time-levain-build">
+              <span>Levain build <small>minutes</small></span>
+              <input id="time-levain-build" type="number" value="240" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-mix">
+              <span>Mix <small>minutes</small></span>
+              <input id="time-mix" type="number" value="30" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-bulk">
+              <span>Bulk fermentation <small>minutes</small></span>
+              <input id="time-bulk" type="number" value="240" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-shape">
+              <span>Divide & shape <small>minutes per bake</small></span>
+              <input id="time-shape" type="number" value="30" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-final-proof">
+              <span>Final proof <small>minutes per bake</small></span>
+              <input id="time-final-proof" type="number" value="120" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-bake">
+              <span>Bake <small>minutes per bake</small></span>
+              <input id="time-bake" type="number" value="40" min="1" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-cooling">
+              <span>Cooling <small>minutes per bake</small></span>
+              <input id="time-cooling" type="number" value="120" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-recovery">
+              <span>Oven recovery <small>minutes between bakes</small></span>
+              <input id="time-recovery" type="number" value="15" min="0" step="5" inputmode="numeric" required>
+            </label>
+            <label class="field" for="time-packing">
+              <span>Packing buffer <small>minutes before pickup</small></span>
+              <input id="time-packing" type="number" value="30" min="0" step="5" inputmode="numeric" required>
+            </label>
+          </div>
+        </details>
+
+        <div id="planner-error" class="error-message" role="alert" hidden></div>
+        <button class="primary-button" type="submit">Update plan</button>
+      </form>
+    </aside>
+
+    <div class="output-column">
+      <div class="output-toolbar no-print">
+        <p>One recipe · one production day · one oven</p>
+        <button id="print-plan" class="secondary-button" type="button">Print plan</button>
+      </div>
+
+      <div id="plan-results" hidden>
+        <section class="plan-header" aria-labelledby="plan-heading">
+          <p class="section-index">Reverse production plan</p>
+          <h2 id="plan-heading">Ready for pickup</h2>
+          <p id="plan-summary" class="plan-summary"></p>
+        </section>
+
+        <section class="result-section" aria-labelledby="ingredients-heading">
+          <div class="result-heading">
+            <h2 id="ingredients-heading">Ingredient totals</h2>
+            <span>Unrounded internally</span>
+          </div>
+          <div class="total-grid">
+            <div class="total-item">
+              <span>Total flour</span>
+              <strong id="total-flour"></strong>
+              <small>Includes levain flour</small>
+            </div>
+            <div class="total-item">
+              <span>Total water</span>
+              <strong id="total-water"></strong>
+              <small>Includes levain water</small>
+            </div>
+            <div class="total-item">
+              <span>Levain required</span>
+              <strong id="total-levain"></strong>
+              <small>Added at mixing</small>
+            </div>
+          </div>
+          <dl class="mix-list">
+            <div><dt>Bowl flour</dt><dd id="bowl-flour"></dd></div>
+            <div><dt>Bowl water</dt><dd id="bowl-water"></dd></div>
+            <div><dt>Salt</dt><dd id="total-salt"></dd></div>
+            <div><dt>Total dough</dt><dd id="total-dough"></dd></div>
+          </dl>
+          <p class="fine-print">Displayed weights are rounded to the nearest gram. Total flour and total water include the flour and water already in the levain.</p>
+        </section>
+
+        <section class="result-section build-section" aria-labelledby="build-heading">
+          <div class="result-heading">
+            <h2 id="build-heading">Levain build</h2>
+            <span id="build-window" class="time-chip"></span>
+          </div>
+          <dl class="build-grid">
+            <div><dt>Seed starter</dt><dd id="build-seed"></dd></div>
+            <div><dt>Fresh flour</dt><dd id="build-flour"></dd></div>
+            <div><dt>Fresh water</dt><dd id="build-water"></dd></div>
+          </dl>
+          <p class="fine-print">1:5:5 seed:flour:water. Finished levain contains <span id="build-parts"></span>. No extra starter is reserved.</p>
+        </section>
+
+        <section class="result-section" aria-labelledby="batches-heading">
+          <div class="result-heading">
+            <h2 id="batches-heading">Oven allocation</h2>
+            <span>Full bakes first</span>
+          </div>
+          <ol id="batch-list" class="batch-list"></ol>
+        </section>
+
+        <section class="result-section schedule-section" aria-labelledby="schedule-heading">
+          <div class="result-heading">
+            <h2 id="schedule-heading">Production schedule</h2>
+            <span>Start–end · local time</span>
+          </div>
+          <ol id="schedule-list" class="schedule-list"></ol>
+          <p class="fine-print">Mix and bulk fermentation cover the full order. Divide & shape and final proof are staggered for each bake. Only the oven is reserved as a single resource; other tasks may overlap.</p>
+        </section>
+
+        <footer class="plan-footer">
+          <strong>Planning estimates only; timing and results are not guaranteed.</strong>
+          <p>Adjust the assumptions to match your own process and equipment. This prototype does not cover costs, inventory, labels, food-safety guidance, or customer information.</p>
+        </footer>
+      </div>
+
+      <noscript>
+        <p class="error-message">JavaScript is required to calculate this offline plan.</p>
+      </noscript>
+    </div>
+  </main>
+</body>
+</html>
